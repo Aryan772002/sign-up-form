@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Responsive Signup Form with Validation">
+<title>Modern Signup Form</title>
+
+<link rel="icon" href="https://cdn-icons-png.flaticon.com/512/747/747376.png">
+
+<style>
+:root {
+    --primary: #6366f1;
+    --error: #ef4444;
+    --success: #10b981;
+    --bg: #f3f4f6;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+header, footer {
+    text-align: center;
+    padding: 1rem;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.form-container {
+    background: white;
+    width: 100%;
+    max-width: 400px;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+h2 {
+    text-align: center;
+}
+
+label {
+    display: block;
+    margin-top: 12px;
+    font-weight: 600;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    transition: 0.3s;
+}
+
+input:focus {
+    border-color: var(--primary);
+    outline: none;
+}
+
+.error {
+    border-color: var(--error);
+}
+
+.success {
+    border-color: var(--success);
+}
+
+small {
+    color: var(--error);
+    font-size: 0.8rem;
+    visibility: hidden;
+}
+
+small.visible {
+    visibility: visible;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 6px;
+    background: var(--primary);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+@media(max-width: 500px){
+    .form-container {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Create Your Account</h1>
+</header>
+
+<main>
+<div class="form-container">
+    <h2>Signup</h2>
+
+    <form id="signupForm" novalidate>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" required>
+        <small>Error message</small>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" required>
+        <small>Password must be 6+ chars, include number & uppercase.</small>
+
+        <label for="confirm">Confirm Password</label>
+        <input type="password" id="confirm" required>
+        <small>Passwords do not match.</small>
+
+        <label for="dob">Date of Birth</label>
+        <input type="date" id="dob" required>
+
+        <label>
+            <input type="checkbox" id="terms" required>
+            I agree to Terms & Conditions
+        </label>
+
+        <button type="submit">Sign Up</button>
+    </form>
+</div>
+</main>
+
+<footer>
+    © 2026 Signup Project
+</footer>
+
+<script>
+const form = document.getElementById('signupForm');
+const email = document.getElementById('email');
+const password = document.getElementById('password');
+const confirm = document.getElementById('confirm');
+
+function showError(input, message) {
+    const small = input.nextElementSibling;
+    input.classList.add("error");
+    input.classList.remove("success");
+    small.textContent = message;
+    small.classList.add("visible");
+}
+
+function showSuccess(input) {
+    const small = input.nextElementSibling;
+    input.classList.remove("error");
+    input.classList.add("success");
+    small.classList.remove("visible");
+}
+
+function validateEmail(email) {
+    const re = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+    return re.test(email);
+}
+
+function validatePassword(password) {
+    const re = /^(?=.*[A-Z])(?=.*\d).{6,}$/;
+    return re.test(password);
+}
+
+form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    let valid = true;
+
+    if (!validateEmail(email.value)) {
+        showError(email, "Enter a valid email.");
+        valid = false;
+    } else {
+        showSuccess(email);
+    }
+
+    if (!validatePassword(password.value)) {
+        showError(password, "Min 6 chars, 1 uppercase, 1 number.");
+        valid = false;
+    } else {
+        showSuccess(password);
+    }
+
+    if (confirm.value !== password.value || confirm.value === "") {
+        showError(confirm, "Passwords do not match.");
+        valid = false;
+    } else {
+        showSuccess(confirm);
+    }
+
+    if (valid) {
+        alert("Signup Successful 🎉");
+        form.reset();
+        document.querySelectorAll("input").forEach(i => i.classList.remove("success"));
+    }
+});
+</script>
+
+</body>
+</html>
